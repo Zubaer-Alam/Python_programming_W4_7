@@ -1,25 +1,28 @@
-print("Program starting")
-print("\nCheck multiplicative persistence.")
+print("Program starting.\n")
 
-n = int(input("Insert an intenger: "))
+print("Check multiplicative persistence.")
+integer=int(input("Insert an integer: "))
+str_integer = str(integer)
+
 count = 0
 
-while n >= 10:
-    temp = n
-    product = 1
-    line = ""
+while int(str_integer) >= 10:
 
-    while temp > 0:
-        digit = temp % 10
-        product *= digit
-        line += str(digit) + (" * " + line if line else "")
-        temp //= 10
-line = line.rstrip(" * ")
-print(line + " = " + str(product))
+    x = 1
+    first = True
 
-n = product
-count += 1
+    for i in str_integer:
+        if first == False:
+            print(" * ", end="")
+        print(i, end="")
+        first = False
+        x = x*int(i)
+    print(f" = {x}")
+    count += 1
+    str_integer = str(x)
 
 print("No more steps.")
-print("\nThis program took", count, "step(s)")
+
+print(f"\nThis program took {count} step(s)")
+
 print("\nProgram ending.")
